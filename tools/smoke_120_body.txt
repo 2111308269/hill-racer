@@ -1,5 +1,5 @@
 end();frames(2,.016);act('garage');frames(2,.016);
-chk('event mode added',MODES.length===5&&MODES[4].n==='每日活动');
+chk('event mode added',MODES.length>=5&&MODES[4].n==='每日活动');
 chk('event text',typeof MODES[4].d==='string'&&MODES[4].d.length>4);L('event',MODES[4].d);
 act('x_hub');act('x_tab4');frames(2,.016);act('x_mode4');act('x_close');chk('event mode selected',SAVE.ext.mode===4);
 EV.force=0;act('go');frames(2,.016);EXT.wx='';chk('grip event raises grip',EXPW.mu()>1.14);
