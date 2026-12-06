@@ -1,4 +1,4 @@
-/* HC-VERSION: 1.1.0 */
+/* HC-VERSION: 1.1.1 */
 /* HC-NOTES: 新增：每日签到、任务、成就、宝箱、挑战模式、场上道具、天气、森林和火山关卡 */
 var SAL=0,SAR=0,UOX=0;
 (function(){try{
@@ -1676,7 +1676,7 @@ const EXT={
   if(id==='x_close'){this.open=-1;return}
   if(id.startsWith('x_tab')){this.open=this.lt=+id.slice(5);return}
   if(id==='x_login'){const L=E.login;if(L.claimed===t)return;const r=LOGIN[((L.streak-1)%7+7)%7];SAVE.coins+=r.c;E.boxes+=r.b||0;L.claimed=t;save();blip(500,1200,.25,'triangle',.2);this.toast={s:'签到成功 +'+r.c+' 金币'+(r.b?' · 宝箱券×'+r.b:''),t:performance.now()};return}
-  if(id.startsWith('x_m')){const m=this.dayRefresh().ms[+id.slice(3)];if(m&&!m.c&&m.p>=m.t){m.c=true;SAVE.coins+=m.r;save();blip(500,1200,.25,'triangle',.2)}return}
+  if(/^x_m[0-9]/.test(id)){const m=this.dayRefresh().ms[+id.slice(3)];if(m&&!m.c&&m.p>=m.t){m.c=true;SAVE.coins+=m.r;save();blip(500,1200,.25,'triangle',.2)}return}
   if(id.startsWith('x_a')){const a=ACH[+id.slice(3)];if(a&&this.canAch(a)){const c=this.achNext(a);E.ach[a.n]=c+1;SAVE.coins+=a.r[c];save();blip(500,1200,.25,'triangle',.2)}return}
   if(id==='x_box'){this.openBox();return}
   if(id.startsWith('x_mode')){E.mode=+id.slice(6);save();return}
