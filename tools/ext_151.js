@@ -1,6 +1,7 @@
-/* ---------- v1.5.1：越野皮卡 / 各车专属起步音 / 引擎音重调 ---------- */
-const PICKUP={id:'pickup',name:'越野皮卡',cost:2800,L:[[-50,22],[50,22]],R:21,HEAD:[-10,-36],dm:1.1,vm:.95,km:1.05,im:1.3,ro:0,fx:0,fy:0,rx:0,ry:0,ho:0,ex:[-82,12],hl:[78,-2],tl:[-76,-2],hd:[6,10],hr:8,info:'大油箱，稳定耐跑',lb:[-76,-32,80,22],wins:[[[-20,-14],[-16,-29],[4,-29],[17,-14]]],skip:['wing','rack','scoop','lip','carbon','diffuser','lightbar']};
+/* ---------- v1.5.2：皮卡 / 各车专属起步音 / 引擎音重调 / 车辆界面只显示车名 ---------- */
+const PICKUP={id:'pickup',name:'皮卡',cost:2800,L:[[-50,22],[50,22]],R:21,HEAD:[-10,-36],dm:1.1,vm:.95,km:1.05,im:1.3,ro:0,fx:0,fy:0,rx:0,ry:0,ho:0,ex:[-82,12],hl:[78,-2],tl:[-76,-2],hd:[6,10],hr:8,info:'',lb:[-76,-32,80,22],wins:[[[-20,-14],[-16,-29],[4,-29],[17,-14]]],skip:['wing','rack','scoop','lip','carbon','diffuser','lightbar']};
 if(!VEHS.some(q=>q.id==='pickup'))VEHS.push(PICKUP);
+VEHS.forEach(function(q){q.info=''});
 VXD.pickup={n:'加固货斗',d:'油量更多',e:'+6% 油量',f:(p,l)=>{p.cap*=1+.06*l}};
 ENG.sport=['sawtooth','sawtooth',1.35];
 ENG.muscle=['square','sawtooth',.72];
