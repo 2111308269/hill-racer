@@ -3,7 +3,7 @@ PASS login reward 200
 PASS 3 daily missions
 missions ["今日收集 100 枚金币|100|300","今日完成 3 局比赛|3|80","单次腾空超过 1.5 秒|1.5|180"]
 PASS box result message
-box 获得 170 金币
+box 获得 200 金币
 PASS mode select
 PASS hub closed
 stages 草原,沙漠,雪山,月球,森林,火山,极光
@@ -11,7 +11,7 @@ PASS 6 stages incl forest and volcano
 PASS prev stage is last
 PASS ready after go
 PASS playing
-dist 18 wx 
+dist 18 wx snow
 kinds {"m":5,"d":9,"s":14}
 PASS magnet picked
 PASS double picked
@@ -65,6 +65,12 @@ PASS auto scale lowers resolution
 rs 0.9
 PASS particles trimmed
 PASS ext memo
+PASS pickup added
+PASS start sounds for all vehicles
+PASS pickup selected
+PASS pickup engine sound
+PASS pickup runs
+PASS moto engine sound
 PASS bus engine pitch
 PASS ext saved
 errors: 0
