@@ -43,6 +43,7 @@ jobs:
           mkdir -p build
           python tools/build_110.py 2>&1 | tee build/build_log.txt
           test -f build/game_1.1.0.js
+          python tools/build_120.py 2>&1 | tee -a build/build_log.txt
       - name: Syntax check
         run: |
           node --check build/game_1.1.0.js
@@ -51,14 +52,14 @@ jobs:
         id: smoke
         continue-on-error: true
         shell: bash
-        run: node tools/smoke_test.js build/game_test.js 2>&1 | tee build/smoke_log.txt
+        run: node tools/smoke_120.js build/game_test.js 2>&1 | tee build/smoke_log.txt
       - name: Publish
         if: steps.smoke.outcome == 'success' || inputs.skip_tests == true
         run: |
-          sed -i 's/HC-VERSION: 1.1.0/HC-VERSION: 1.1.1/' build/game_1.1.0.js
+          sed -i 's/HC-VERSION: 1.1.0/HC-VERSION: 1.2.0/' build/game_1.1.0.js
           cp build/game_1.1.0.js update/game.js
           cd update
-          python make_update.py 1.1.1 "新增：每日签到、任务、成就、宝箱、挑战模式、道具、天气、森林和火山关卡；修复挑战模式按钮"
+          python make_update.py 1.2.0 "新增：每日活动模式（每日轮换加成，首次达成目标得奖励）、幽灵对比（与本关最佳成绩实时比较）"
           cd ..
           touch build/published.flag
       - name: Save report
@@ -71,4 +72,5 @@ jobs:
           if [ -f build/published.flag ]; then git add -A update; else git checkout -- update; fi
           git add -A reports
           git commit -m "Build update report" || echo nothing to commit
+          git pull --rebase origin main
           git push
