@@ -1,0 +1,12 @@
+chk('aurora stage added',STAGES.length>=7&&STAGES[STAGES.length-1].n==='极光'&&GOALS.length===STAGES.length);
+chk('stage owned',SAVE.stOwned.length===STAGES.length);
+chk('aurora music',!!MUS['极光']);
+act('garage');frames(1,.016);
+const si5=STAGES.findIndex(s=>s.n==='极光');_act('stg_'+si5);frames(2,.016);chk('switch to aurora',STG.n==='极光');
+act('go');frames(2,.016);gas=1;frames(60,.016);chk('aurora playable',state==='play'||state==='over');
+if(state==='play')end();frames(2,.016);
+PERF.force=true;PERF.last=0;for(let i=0;i<300;i++){tt+=40;PERF.tick()}PERF.force=false;
+chk('auto scale lowers resolution',RS<1&&RS>=.65);L('rs',RS);RS=1;resize();
+for(let i=0;i<500;i++)parts.push({x:0,y:0,vx:0,vy:0,l:1,m:1,r:1,c:'dust'});PERF.trim();chk('particles trimmed',parts.length<=320);
+chk('ext memo',EXT.E()===EXT.E());
+act('garage');frames(1,.016);
