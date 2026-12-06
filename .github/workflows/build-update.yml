@@ -1,0 +1,54 @@
+name: Build update 1.1.0
+on:
+  workflow_dispatch:
+    inputs:
+      skip_tests:
+        description: Publish even if smoke test fails
+        type: boolean
+        default: false
+  push:
+    paths:
+      - 'tools/**'
+      - '.github/workflows/build-update.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build
+        run: |
+          mkdir -p build
+          python tools/build_110.py 2>&1 | tee build/build_log.txt
+          test -f build/game_1.1.0.js
+      - name: Syntax check
+        run: |
+          node --check build/game_1.1.0.js
+          node --check build/game_test.js
+      - name: Smoke test
+        id: smoke
+        continue-on-error: true
+        run: node tools/smoke_test.js build/game_test.js 2>&1 | tee build/smoke_log.txt
+      - name: Publish
+        if: steps.smoke.outcome == 'success' || inputs.skip_tests == true
+        run: |
+          cp build/game_1.1.0.js update/game.js
+          cd update
+          python make_update.py 1.1.0 "新增：每日签到、任务、成就、宝箱、挑战模式、道具、天气、森林和火山关卡"
+      - name: Save report
+        if: always()
+        run: |
+          mkdir -p reports
+          cp build/*.txt reports/ || true
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A update reports
+          git commit -m "Build update 1.1.0 (report)" || echo nothing to commit
+          git push
