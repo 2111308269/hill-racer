@@ -1,0 +1,10 @@
+end();frames(2,.016);act('garage');frames(2,.016);
+act('x_hub');act('x_tab5');frames(2,.016);chk('vx tab open',EXT.open===5);
+SAVE.veh='rally';SAVE.coins=100000;const pb=P();
+act('x_vx');frames(1,.016);chk('vx level 1',VXP.lv('rally')===1);
+const pa=P();chk('rally susp up',pa.k>pb.k*1.04&&pa.c>pb.c*1.04);
+for(let i=0;i<6;i++)act('x_vx');chk('vx max 5',VXP.lv('rally')===5);
+const vc1=SAVE.coins;act('x_vx');chk('vx max no charge',SAVE.coins===vc1);
+SAVE.veh='bus';const bc=P().cap;act('x_vx');chk('bus cap up',P().cap>bc*1.07);
+chk('vx saved',JSON.stringify(SAVE.ext.vx).indexOf('rally')>=0);
+SAVE.veh='rally';frames(2,.016);act('x_close');frames(1,.016);

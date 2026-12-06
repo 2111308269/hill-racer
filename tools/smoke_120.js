@@ -1,6 +1,6 @@
 const fs=require('fs'),cp=require('child_process');
 let s=fs.readFileSync('tools/smoke_test.js','utf8');
-const extra=fs.readFileSync('tools/smoke_120_body.txt','utf8');
+const extra=['tools/smoke_120_body.txt','tools/smoke_130_body.txt'].map(f=>fs.existsSync(f)?fs.readFileSync(f,'utf8'):'').join('\n');
 const mk="chk('bus engine pitch'";
 if(s.split(mk).length!==2){console.log('marker missing');process.exit(2)}
 s=s.replace(mk,function(){return extra+mk});
