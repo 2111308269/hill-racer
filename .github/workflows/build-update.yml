@@ -45,6 +45,7 @@ jobs:
           test -f build/game_1.1.0.js
           python tools/build_120.py 2>&1 | tee -a build/build_log.txt
           python tools/build_130.py 2>&1 | tee -a build/build_log.txt
+          python tools/build_140.py 2>&1 | tee -a build/build_log.txt
       - name: Syntax check
         run: |
           node --check build/game_1.1.0.js
@@ -57,10 +58,10 @@ jobs:
       - name: Publish
         if: steps.smoke.outcome == 'success' || inputs.skip_tests == true
         run: |
-          sed -i 's/HC-VERSION: 1.1.0/HC-VERSION: 1.3.0/' build/game_1.1.0.js
+          sed -i 's/HC-VERSION: 1.1.0/HC-VERSION: 1.4.0/' build/game_1.1.0.js
           cp build/game_1.1.0.js update/game.js
           cd update
-          python make_update.py 1.3.0 "新增：车辆专精（每辆车一项专属升级，最高 5 级）；每日活动模式、幽灵对比"
+          python make_update.py 1.4.0 "新增：杯赛（4 个，按难度递增）、段位、冒险赛；车辆专精、每日活动、幽灵对比"
           cd ..
           touch build/published.flag
       - name: Save report

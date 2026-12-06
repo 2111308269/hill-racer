@@ -1,0 +1,15 @@
+act('x_hub');act('x_tab6');frames(2,.016);chk('cup tab open',EXT.open===6);
+act('x_cup0');chk('cup started',!!SAVE.ext.cup&&SAVE.ext.cup.id===0&&SAVE.ext.cup.r===0);
+act('x_cupgo');chk('cup go sets stage',STG.n===CUPS[0].r[0][0]&&EXT.open===-1);
+act('go');frames(2,.016);gas=1;frames(20,.016);dist=CUPS[0].r[0][1]+5;end();
+chk('cup round advance',!!SAVE.ext.cup&&SAVE.ext.cup.r===1);
+for(let k=1;k<3;k++){act('garage');frames(1,.016);act('x_hub');act('x_tab6');act('x_cupgo');act('go');frames(2,.016);gas=1;frames(20,.016);dist=CUPS[0].r[k][1]+5;end()}
+chk('cup finished',!SAVE.ext.cup);
+chk('cup done flag',!!SAVE.ext.cupDone&&SAVE.ext.cupDone[0]===1);
+chk('rank bronze',CUPX.rank()==='青铜');L('rank',CUPX.rank(),CUPX.pts());
+chk('cup 2 unlocked',CUPX.unlocked(1)===true&&CUPX.unlocked(2)===false);
+act('garage');frames(1,.016);act('x_hub');act('x_tab4');frames(2,.016);act('x_mode5');act('x_close');
+chk('adventure selected',SAVE.ext.mode===5&&MODES.length===6);
+act('go');frames(2,.016);gas=1;frames(10,.016);fuel=cap*.3;const fa0=fuel;dist=ADV.next+1;frames(2,.016);
+chk('adventure checkpoint refuels',fuel>fa0+cap*.3&&ADV.next===1000);
+end();frames(2,.016);SAVE.ext.mode=0;act('garage');frames(1,.016);
