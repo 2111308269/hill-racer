@@ -1,0 +1,7 @@
+{
+  "version": "1.0.0",
+  "js": "game.js",
+  "sha256": "7497e5ae3924153be10a3b1691de64af20b46a693032d1c170f0a54bf9ebb1e5",
+  "notes": "首个热更新版本",
+  "force": false
+}
