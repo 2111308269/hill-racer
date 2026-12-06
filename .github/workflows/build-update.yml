@@ -1,4 +1,4 @@
-name: Build update 1.1.0
+name: Build update
 on:
   workflow_dispatch:
     inputs:
@@ -17,13 +17,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Restore 1.0.15 base
+        run: git show bbaebec148f13e904ddfa7547beb15b99a42ec54:update/game.js > update/game.js
+      - name: Patch module
+        run: |
+          python - <<'PY'
+          p='tools/ext_module.js'
+          s=open(p,encoding='utf-8').read()
+          a="id.startsWith('x_m')"
+          assert s.count(a)==1
+          s=s.replace(a,"/^x_m[0-9]/.test(id)")
+          open(p,'w',encoding='utf-8').write(s)
+          PY
       - name: Build
+        shell: bash
         run: |
           mkdir -p build
           python tools/build_110.py 2>&1 | tee build/build_log.txt
@@ -35,13 +50,17 @@ jobs:
       - name: Smoke test
         id: smoke
         continue-on-error: true
+        shell: bash
         run: node tools/smoke_test.js build/game_test.js 2>&1 | tee build/smoke_log.txt
       - name: Publish
         if: steps.smoke.outcome == 'success' || inputs.skip_tests == true
         run: |
+          sed -i 's/HC-VERSION: 1.1.0/HC-VERSION: 1.1.1/' build/game_1.1.0.js
           cp build/game_1.1.0.js update/game.js
           cd update
-          python make_update.py 1.1.0 "新增：每日签到、任务、成就、宝箱、挑战模式、道具、天气、森林和火山关卡"
+          python make_update.py 1.1.1 "新增：每日签到、任务、成就、宝箱、挑战模式、道具、天气、森林和火山关卡；修复挑战模式按钮"
+          cd ..
+          touch build/published.flag
       - name: Save report
         if: always()
         run: |
@@ -49,6 +68,7 @@ jobs:
           cp build/*.txt reports/ || true
           git config user.name github-actions
           git config user.email actions@github.com
-          git add -A update reports
-          git commit -m "Build update 1.1.0 (report)" || echo nothing to commit
+          if [ -f build/published.flag ]; then git add -A update; else git checkout -- update; fi
+          git add -A reports
+          git commit -m "Build update report" || echo nothing to commit
           git push
