@@ -3,15 +3,15 @@ PASS login reward 200
 PASS 3 daily missions
 missions ["今日收集 100 枚金币|100|300","今日完成 3 局比赛|3|80","单次腾空超过 1.5 秒|1.5|180"]
 PASS box result message
-box 获得 330 金币
+box 获得 170 金币
 PASS mode select
 PASS hub closed
-stages 草原,沙漠,雪山,月球,森林,火山
+stages 草原,沙漠,雪山,月球,森林,火山,极光
 PASS 6 stages incl forest and volcano
-PASS prev stage is volcano
+PASS prev stage is last
 PASS ready after go
 PASS playing
-dist 20 wx ash
+dist 18 wx 
 kinds {"m":5,"d":9,"s":14}
 PASS magnet picked
 PASS double picked
@@ -56,6 +56,15 @@ rank 青铜 1
 PASS cup 2 unlocked
 PASS adventure selected
 PASS adventure checkpoint refuels
+PASS aurora stage added
+PASS stage owned
+PASS aurora music
+PASS switch to aurora
+PASS aurora playable
+PASS auto scale lowers resolution
+rs 0.9
+PASS particles trimmed
+PASS ext memo
 PASS bus engine pitch
 PASS ext saved
 errors: 0
