@@ -3,7 +3,7 @@ PASS login reward 200
 PASS 3 daily missions
 missions ["今日收集 100 枚金币|100|300","今日完成 3 局比赛|3|80","单次腾空超过 1.5 秒|1.5|180"]
 PASS box result message
-box 获得 490 金币
+box 获得 380 金币
 PASS mode select
 PASS hub closed
 stages 草原,沙漠,雪山,月球,森林,火山
@@ -26,6 +26,18 @@ PASS timed mode ends
 PASS limited fuel halves tank
 PASS frenzy burns more fuel
 drain 2.45
+PASS event mode added
+PASS event text
+event 今日抓地强化，跑够1500米首次得500金币+宝箱券
+PASS event mode selected
+PASS grip event raises grip
+PASS big tank event
+PASS double coin event
+PASS ghost recording
+PASS event reward
+PASS ghost saved
+ghost 1505 4
+PASS ghost interpolates
 PASS bus engine pitch
 PASS ext saved
 errors: 0
