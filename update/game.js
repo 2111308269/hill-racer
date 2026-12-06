@@ -1,5 +1,5 @@
-/* HC-VERSION: 1.0.14 */
-/* HC-NOTES: APK 内全屏兼容：尝试调用常见打包框架的沉浸式/横屏接口 */
+/* HC-VERSION: 1.0.15 */
+/* HC-NOTES: 修复点击检查更新一直显示检查中；加入网络超时提示 */
 var SAL=0,SAR=0,UOX=0;
 (function(){try{
   const st=document.createElement('style');
@@ -1420,23 +1420,24 @@ var okFrames=0;
 function updUrl(){return (localStorage.hc_url||HCI.defaultUrl||'').trim()}
 function cmpv(a,b){a=String(a).split('.');b=String(b).split('.');for(let i=0;i<4;i++){const x=+a[i]||0,y=+b[i]||0;if(x!==y)return x>y?1:-1}return 0}
 async function sha256(t){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+function fetchT(u,o,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(u,Object.assign({},o,{signal:c.signal})).finally(()=>clearTimeout(t))}
 async function checkUpdate(manual){
   const base=updUrl();
   if(!base){if(manual)UPD.msg='未配置更新地址';return}
   if(UPD.busy)return;
   UPD.busy=true;if(manual)UPD.msg='检查中…';
   try{
-    const r=await fetch(base+(base.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});
+    const r=await fetchT(base+(base.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'},15000);
     if(!r.ok)throw new Error('HTTP '+r.status);
     const mf=await r.json();
     if(!mf||!mf.version)throw new Error('清单无效');
     if(cmpv(mf.version,HCI.ver)<=0){UPD.msg='已是最新 v'+HCI.ver;return}
     let bad=[];try{bad=JSON.parse(localStorage.hc_bad||'[]')}catch(e){}
     if(bad.includes(mf.version)){UPD.msg='v'+mf.version+' 曾启动失败，已跳过';return}
-    if(UPD.ready&&UPD.avail&&UPD.avail.ver===mf.version)return;
+    if(UPD.ready&&UPD.avail&&UPD.avail.ver===mf.version){UPD.msg='v'+mf.version+' 已下载，重启生效';UPD.dismissed=false;return}
     UPD.msg='下载 v'+mf.version+'…';
     const u=new URL(mf.js||'game.js',new URL(base,location.href)).href;
-    const r2=await fetch(u+(u.includes('?')?'&':'?')+'v='+encodeURIComponent(mf.version),{cache:'no-store'});
+    const r2=await fetchT(u+(u.includes('?')?'&':'?')+'v='+encodeURIComponent(mf.version),{cache:'no-store'},45000);
     if(!r2.ok)throw new Error('下载失败 HTTP '+r2.status);
     const code=await r2.text();
     if(mf.sha256&&(await sha256(code))!==String(mf.sha256).toLowerCase())throw new Error('文件校验失败');
@@ -1444,7 +1445,7 @@ async function checkUpdate(manual){
     localStorage.setItem('hc_upd',JSON.stringify({ver:mf.version,src:code,notes:mf.notes||'',ts:Date.now()}));
     UPD.avail={ver:mf.version,notes:mf.notes||'',force:!!mf.force};UPD.ready=true;UPD.dismissed=false;
     UPD.msg='v'+mf.version+' 已下载，重启生效';
-  }catch(e){UPD.msg='更新失败：'+((e&&e.message)||e)}
+  }catch(e){UPD.msg='更新失败：'+((e&&e.name==='AbortError')?'网络超时':((e&&e.message)||e))}
   finally{UPD.busy=false}
 }
 function applyUpdate(){save();location.reload()}

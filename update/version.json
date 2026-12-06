@@ -1,7 +1,7 @@
 {
-  "version": "1.0.14",
+  "version": "1.0.15",
   "js": "game.js",
-  "sha256": "ec20cd7c7694f4e3d63beb9513801a341a4c470ca4ed8ef9374985caa5f14490",
-  "notes": "APK 内全屏兼容：尝试调用常见打包框架的沉浸式/横屏接口",
+  "sha256": "109ad158492feab4fbc3df5892333ed8b14eb450fdcb8cc9469876ef26480a07",
+  "notes": "修复点击检查更新一直显示检查中；加入网络超时提示",
   "force": false
 }
