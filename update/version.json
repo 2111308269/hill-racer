@@ -1,7 +1,7 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.14",
   "js": "game.js",
-  "sha256": "7497e5ae3924153be10a3b1691de64af20b46a693032d1c170f0a54bf9ebb1e5",
-  "notes": "首个热更新版本",
+  "sha256": "ec20cd7c7694f4e3d63beb9513801a341a4c470ca4ed8ef9374985caa5f14490",
+  "notes": "APK 内全屏兼容：尝试调用常见打包框架的沉浸式/横屏接口",
   "force": false
 }
