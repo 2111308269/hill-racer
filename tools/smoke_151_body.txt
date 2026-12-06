@@ -1,0 +1,10 @@
+chk('pickup added',VEHS.some(q=>q.id==='pickup'));
+chk('start sounds for all vehicles',VEHS.every(q=>!!SFXV[q.id]));
+SAVE.vehOwned.push('pickup');SAVE.veh='pickup';act('garage');frames(3,.016);
+chk('pickup selected',V().id==='pickup');
+chk('pickup engine sound',EXPW.pm()===.85);
+act('go');frames(2,.016);gas=1;frames(200,.016);
+chk('pickup runs',state==='play'||state==='over');
+end();frames(2,.016);
+SAVE.veh='moto';act('garage');frames(2,.016);chk('moto engine sound',EXPW.pm()===1.6);
+SAVE.veh='rally';act('garage');frames(1,.016);
