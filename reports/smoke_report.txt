@@ -1,0 +1,35 @@
+PASS hub auto open on first garage visit
+PASS login reward 200
+PASS 3 daily missions
+missions ["今日收集 100 枚金币|100|300","今日完成 3 局比赛|3|80","单次腾空超过 1.5 秒|1.5|180"]
+PASS box result message
+box 获得 210 金币
+FAIL mode select
+PASS hub closed
+stages 草原,沙漠,雪山,月球,森林,火山
+PASS 6 stages incl forest and volcano
+PASS prev stage is volcano
+PASS ready after go
+PASS playing
+dist 20 wx ash
+kinds {"m":5,"d":9,"s":14}
+PASS magnet picked
+PASS double picked
+PASS shield picked
+PASS shield rescued crash
+PASS run over
+paid 211
+PASS day runs counted
+progress [3,1,0.2]
+PASS hub opens manually
+FAIL timed mode ends
+FAIL limited fuel halves tank
+FAIL frenzy burns more fuel
+drain 1.54
+PASS bus engine pitch
+PASS ext saved
+errors: 4
+check failed: mode select
+check failed: timed mode ends
+check failed: limited fuel halves tank
+check failed: frenzy burns more fuel
