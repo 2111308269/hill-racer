@@ -6,6 +6,8 @@ on:
       - 'index.html'
       - 'android/**'
       - '.github/workflows/build-apk.yml'
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -15,6 +17,18 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Ensure fixed signing key
+        run: |
+          if [ ! -f android/keystore/fixed.p12 ]; then
+            mkdir -p android/keystore
+            keytool -genkeypair -storetype PKCS12 -keystore android/keystore/fixed.p12 -storepass android -keypass android -alias hillracer -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=HillRacer, O=HillRacer"
+            git config user.name github-actions
+            git config user.email actions@github.com
+            git add android/keystore/fixed.p12
+            git commit -m "Add fixed signing key for stable APK updates"
+            git pull --rebase origin main
+            git push
+          fi
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
