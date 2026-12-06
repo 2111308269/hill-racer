@@ -69,6 +69,7 @@ jobs:
           cp build/*.txt reports/ || true
           git config user.name github-actions
           git config user.email actions@github.com
+          git checkout -- tools
           if [ -f build/published.flag ]; then git add -A update; else git checkout -- update; fi
           git add -A reports
           git commit -m "Build update report" || echo nothing to commit
